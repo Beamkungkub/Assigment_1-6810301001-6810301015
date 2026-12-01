@@ -30,3 +30,5 @@ Plain Java this week, no database.
 ## Open questions
 What should the parent see when no movie has the chosen rating?
 Should several ratings be selectable at once?
+
+

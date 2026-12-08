@@ -5,12 +5,12 @@ public final class StringCalculator {
 
     private StringCalculator() {}
 
-    /** Returns the sum of comma-separated numbers, or 0 for the empty string. */
+    /** Returns the sum of numbers separated by commas or newlines, or 0 for the empty string. */
     public static int add(String numbers) {
         if (numbers.isEmpty()) {
             return 0;
         }
-        String[] parts = numbers.split(",");
+        String[] parts = numbers.split("[,\n]");
         int sum = 0;
         for (String part : parts) {
             sum += Integer.parseInt(part);

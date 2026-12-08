@@ -14,10 +14,13 @@ import java.util.Objects;
  */
 public final class ReleasePolicy {
 
-  /** First day on which a rating is required. */
+  /**
+   * First day on which a rating is required.
+   */
   public static final LocalDate MPAA_START = LocalDate.of(1968, 11, 1);
 
-  private ReleasePolicy() {}
+  private ReleasePolicy() {
+  }
 
   /**
    * Tells whether a movie released on this date must carry a rating.

@@ -12,7 +12,9 @@ import th.ac.cdti.rottenpotatoes.domain.Movie;
 import th.ac.cdti.rottenpotatoes.domain.MovieCatalog;
 import th.ac.cdti.rottenpotatoes.domain.Rating;
 
-/** Step definitions for movie_filter.feature, run directly against the plain-Java domain. */
+/**
+ * Step definitions for movie_filter.feature, run directly against the plain-Java domain.
+ */
 public class MovieSteps {
 
   private final List<Movie> movies = new ArrayList<>();
@@ -29,20 +31,24 @@ public class MovieSteps {
     movies.clear();
   }
 
-  /** Keeps only the titles, because the Then steps compare titles. */
+  /**
+   * Keeps only the titles, because the Then steps compare titles.
+   */
   @When("I filter movies by rating {string}")
   public void filterMoviesByRating(String label) {
     shown = new MovieCatalog(movies).byRating(Rating.fromLabel(label)).stream()
-            .map(Movie::title)
-            .toList();
+        .map(Movie::title)
+        .toList();
   }
 
-  /** Asks for every movie, so the limit never hides one. */
+  /**
+   * Asks for every movie, so the limit never hides one.
+   */
   @When("I sort movies newest first")
   public void sortMoviesNewestFirst() {
     shown = new MovieCatalog(movies).newestFirst(movies.size()).stream()
-            .map(Movie::title)
-            .toList();
+        .map(Movie::title)
+        .toList();
   }
 
   @When("I sort movies alphabetically")

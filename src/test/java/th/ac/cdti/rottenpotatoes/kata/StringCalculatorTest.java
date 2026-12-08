@@ -5,7 +5,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
-/** String-calculator kata, grown one rule at a time (test first). */
+/**
+ * String-calculator kata, grown one rule at a time (test first).
+ */
 class StringCalculatorTest {
 
   @Test
@@ -36,8 +38,8 @@ class StringCalculatorTest {
   @Test
   void negativesAreRejectedWithTheList() {
     assertThatThrownBy(() -> StringCalculator.add("1,-2,-3"))
-            .isInstanceOf(IllegalArgumentException.class)
-            .hasMessage("negatives not allowed: -2, -3");
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessage("negatives not allowed: -2, -3");
   }
 
 }

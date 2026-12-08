@@ -3,6 +3,8 @@ package th.ac.cdti.rottenpotatoes.domain;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * An immutable catalog of movies supporting filtering, sorting, and title lookup.
@@ -15,9 +17,20 @@ public final class MovieCatalog {
    * Creates a catalog containing a defensive copy of the given movies.
    *
    * @param movies the list of movies to include in the catalog
+   * @throws IllegalArgumentException if two movies have the same title ignoring case
    */
   public MovieCatalog(List<Movie> movies) {
     this.movies = List.copyOf(movies);
+    checkRep();
+  }
+
+  private void checkRep() {
+    Set<String> seen = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+    for (Movie movie : movies) {
+      if (!seen.add(movie.title())) {
+        throw new IllegalArgumentException("duplicate movie title: " + movie.title());
+      }
+    }
   }
 
   /**
@@ -28,9 +41,9 @@ public final class MovieCatalog {
    */
   public List<Movie> byRating(Rating rating) {
     return movies.stream()
-        .filter(movie -> movie.rating() == rating)
-        .sorted()
-        .toList(); // ใช้ compareTo ของ Movie
+            .filter(movie -> movie.rating() == rating)
+            .sorted()
+            .toList(); // ใช้ compareTo ของ Movie
   }
 
   /**
@@ -50,9 +63,9 @@ public final class MovieCatalog {
    */
   public List<Movie> newestFirst(int limit) {
     return movies.stream()
-        .sorted(Comparator.comparing(Movie::releaseDate).reversed())
-        .limit(limit)
-        .toList();
+            .sorted(Comparator.comparing(Movie::releaseDate).reversed())
+            .limit(limit)
+            .toList();
   }
 
   /**
@@ -63,7 +76,7 @@ public final class MovieCatalog {
    */
   public Optional<Movie> findByTitle(String title) {
     return movies.stream()
-        .filter(movie -> movie.title().equalsIgnoreCase(title))
-        .findFirst();
+            .filter(movie -> movie.title().equalsIgnoreCase(title))
+            .findFirst();
   }
 }

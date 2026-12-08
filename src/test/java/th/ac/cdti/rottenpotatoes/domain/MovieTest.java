@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class MovieTest {
   @Test
@@ -16,13 +18,15 @@ class MovieTest {
   @Test
   void rejectsBlankTitle() {
     assertThatThrownBy(() -> new Movie(" ", Rating.G, "", LocalDate.of(1992, 11, 25)))
-        .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("title");
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("title");
   }
 
   @Test
   void rejectsReleaseBefore1930() {
     assertThatThrownBy(() -> new Movie("Metropolis", Rating.G, "", LocalDate.of(1927, 1, 10)))
-        .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("1930");
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("1930");
   }
 
   @Test
@@ -34,8 +38,8 @@ class MovieTest {
 
   @Test
   void acceptsReleaseOn1Jan1930() {
-    Movie movie = new Movie("All Quiet on the Western Front", Rating.PG, "",
-        LocalDate.of(1930, 1, 1));
+    Movie movie =
+        new Movie("All Quiet on the Western Front", Rating.PG, "", LocalDate.of(1930, 1, 1));
     assertThat(movie.releaseDate()).isEqualTo(LocalDate.of(1930, 1, 1));
   }
 
@@ -63,5 +67,22 @@ class MovieTest {
   void nullDescriptionBecomesEmpty() {
     Movie movie = new Movie("Aladdin", Rating.G, null, LocalDate.of(1992, 11, 25));
     assertThat(movie.description()).isEmpty();
+  }
+
+  @ParameterizedTest(name = "releaseDate {0} valid == {1}")
+  @CsvSource({
+      "1929-12-31, false",
+      "1930-01-01, true",
+      "1931-01-01, true"
+  })
+  void releaseYearBoundariesHold(LocalDate releaseDate, boolean valid) {
+    if (valid) {
+      Movie movie = new Movie("Test Movie", Rating.G, "", releaseDate);
+      assertThat(movie.releaseDate()).isEqualTo(releaseDate);
+    } else {
+      assertThatThrownBy(() -> new Movie("Test Movie", Rating.G, "", releaseDate))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("1930");
+    }
   }
 }

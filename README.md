@@ -1,71 +1,86 @@
-Z# Rotten Potatoes (310-2205 วิศวกรรมซอฟต์แวร์ 2/2569)
+# Rotten Potatoes (310-2205 วิศวกรรมซอฟต์แวร์ 2/2569)
 
-Template repository for Lab L1 (310-2205 Software Engineering, semester 2/2569).
+![ci](https://github.com/Beamkungkub/Assigment_1-6810301001-6810301015/actions/workflows/ci.yml/badge.svg)
 
+repository: https://github.com/Beamkungkub/Assigment_1-6810301001-6810301015
 
-![ci](https://github.com/Patiphanraksadi/rottenpotatoes-pair-6810301015-6810301001/actions/workflows/ci.yml/badge.svg)
+ทีม: `Assigment_1-6810301001-6810301015` สมาชิก: `Beamkungkub` และ `Patiphanraksadi`  
+board ของทีม: https://teerawatkub.atlassian.net/jira/software/projects/A1/boards/36
 
-## เริ่มที่นี่ (Start here)
+ระบบแคตตาล็อกภาพยนตร์ Rotten Potatoes ที่ช่วยให้ผู้ปกครองและผู้ชมเลือกกรองหนังตามเรตติ้งที่ต้องการและเรียงดูหนังใหม่ได้สะดวก หลักฐานความต้องการจากลูกค้าอยู่ที่ `docs/intent/movie-filter.md` และบันทึกการยืนยันอยู่ที่ `docs/ai/l3-review.md`
 
-1. เข้าสู่ระบบ GitHub แล้วกดปุ่ม **Use this template** ด้านขวาบน เลือก **Create a new repository**
-2. Owner = บัญชีของคุณ, Repository name = `rottenpotatoes-<รหัสนักศึกษา>`, Public, ไม่ติ๊ก Include all branches แล้วกด **Create repository from template**
-3. เปิด IntelliJ IDEA กด **Clone Repository**, เลือก GitHub ด้านซ้าย, เลือก repository ใหม่ของคุณ, กด Clone แล้วกด **Trust Project**
-4. เปิด Terminal ใน IntelliJ แล้วรัน `./mvnw -B verify` (Windows: `mvnw.cmd -B verify`) ต้องจบด้วย `BUILD SUCCESS`
-5. ทำ Lab L1 ตามสไลด์ แล้วกรอก `docs/L2.md`
+## สรุปงาน (Summary)
 
-(Sign in, use this template to create `rottenpotatoes-<student id>` under your own account, clone it in IntelliJ IDEA, run `./mvnw -B verify`, then follow the L1 slides.)
+| ช่วง | งานที่ทำ | หลักฐานใน repo |
+|---|---|---|
+| L1 | ตั้งค่าเครื่องมือ, Maven build, CI บน GitHub Actions | `.github/workflows/ci.yml`, `pom.xml` |
+| L2 | โมเดลพื้นฐานของโปรเจกต์ Rotten Potatoes | `docs/L2.md` |
+| L3 | เอกสาร intent, story card, Lo-Fi และ Cucumber scenario (`movie_filter`, `movie_sort`) | `docs/L3.md`, `docs/intent/movie-filter.md`, `docs/ai/l3-review.md`, `src/test/resources/features/` |
+| L4 | โค้ดและบทฝึกตาม Lab L4 | `docs/L4.md` |
+| Assignment #1 (A1) | เขียน `MovieCatalog.findByRating(Rating)` ตามสัญญา 5 ข้อ วิจารณ์ร่าง และทดลอง mutant | `docs/A1.md`, commit `28517eb`, `3a7e990`, `2cdcb15` |
+| งานกลุ่มครั้งที่ 1 | อัปเดต `README.md`, จัดทำตาราง Story 6 เรื่อง, ตารางความเสี่ยงพร้อมแผน RMMM, อ้างอิง และจัดระเบียบหลักฐาน | ไฟล์นี้ และบอร์ด Jira ของทีม |
+
+## ผลของ A1
+
+* commit สัญญา 5 ข้อก่อนเขียนโค้ด (`28517eb`) และแยกร่างสำหรับวิจารณ์ไว้ที่ commit `3a7e990`
+* เขียนเทสต์จากสัญญา 4 ข้อ แล้วรันบนร่างให้เห็นผลแดง 3 ข้อ
+* พบข้อบกพร่องของร่าง 4 ข้อ ระบุบรรทัด ข้อสัญญา และเทสต์ที่จับได้ครบใน `docs/A1.md`
+* ทดลองใส่ mutant โดยลบ `requireNonNull` แล้วเทสต์แดง 1 ข้อ
+* แก้โค้ด `findByRating` ให้ตรงตามสัญญาทุกข้อ (เก็บแนวคิด `@see` จากร่างไว้ใน commit `2cdcb15`) พร้อมเทสต์กรณีหนังไม่มี rating และ reflection อธิบายสาเหตุที่เทสต์ของร่างเขียว
+
+## หลักฐานตามเกณฑ์ (Evidence map)
+
+| เกณฑ์ | หลักฐาน |
+|---|---|
+| 1 หลักฐานจากลูกค้าและ vision | `docs/intent/movie-filter.md`, บันทึกการยืนยันเมื่อ 25 พ.ย. ใน `docs/ai/l3-review.md` และบัตร story ใน `rp-stories.jpg` (อยู่ระหว่างเพิ่มไฟล์ vision และปรับ intent ให้ตรงคำตอบลูกค้า) |
+| 2 story 6 เรื่อง ผ่าน SMART มี points และลำดับ | บอร์ด Jira ของทีม (ลิงก์ด้านบน) และตาราง Story 6 เรื่องด้านล่าง |
+| 3 Lo-Fi storyboard อย่างน้อย 3 story | `rp-filter.jpg` และภาพ storyboard 2 ใบ (เพิ่มหนัง และดูรายละเอียดหนัง) |
+| 4 feature อย่างน้อย 3 ไฟล์ มี happy และ sad รันใน CI | `movie_filter.feature`, `movie_sort.feature` ใน `src/test/resources/features/` (อยู่ระหว่างเพิ่มไฟล์ที่ 3 และตรวจสอบ CI บนแท็บ Actions) |
+| 5 repository, CI badge, README, board, ตารางความเสี่ยง | CI badge ด้านบน, ไฟล์นี้, ลิงก์บอร์ด Jira และตารางความเสี่ยงพร้อมแผน RMMM ด้านล่าง |
+| 6 สรุปงานและอ้างอิง 2 แหล่งขึ้นไป | หัวข้อสรุปงานและอ้างอิงด้านล่างในไฟล์นี้ |
+
+## Story ของทีม (6 เรื่อง)
+
+| ลำดับ | Story | บทบาท | points | priority | หมายเหตุ/ที่มา |
+|---|---|---|---|---|---|
+| 1 | As a concerned parent, I want to filter movies by rating so that I can quickly pick family-appropriate movies. | concerned parent | 3 | High | จากบัตร `rp-stories.jpg` และ `docs/intent/movie-filter.md` |
+| 2 | As a moviegoer, I want to sort movies newest first so that I can find recent releases easily. | moviegoer | 2 | High | จากบัตร `rp-stories.jpg` และ `movie_sort.feature` |
+| 3 | As a moviegoer, I want to add a new movie to the catalog so that the list stays up to date. | moviegoer | 2 | Medium | เชื่อมกับภาพ storyboard เพิ่มหนัง |
+| 4 | As a moviegoer, I want to view movie details so that I can check information before watching. | moviegoer | 2 | Medium | เชื่อมกับภาพ storyboard ดูรายละเอียดหนัง |
+| 5 | As a moviegoer, I want to search movies by title so that I can find a specific movie quickly. | moviegoer | 2 | Medium | ร่างเพิ่มเติมให้ครบ 6 story (รอ customer proxy ยืนยัน) |
+| 6 | As a moviegoer, I want to see all movies in the catalog so that I can browse without applying a filter. | moviegoer | 1 | Low | ร่างเพิ่มเติมให้ครบ 6 story (รอ customer proxy ยืนยัน) |
+
+รวมขนาดงาน 12 points (ทุกเรื่องไม่เกิน 5 points เพื่อให้ง่ายต่อการส่งมอบและประเมินใหม่ร่วมกับ customer proxy)
+
+## ตารางความเสี่ยง (Risk table)
+
+`exposure = โอกาส × ผลกระทบ` (ผลกระทบ: 1 เล็กน้อย, 2 พอรับได้, 3 ร้ายแรง, 4 หายนะ) เรียงจากมากไปน้อย ความเสี่ยงที่อยู่เหนือเส้นตัด (`exposure >= 0.9`) มีแผน RMMM กำกับ
+
+| # | ความเสี่ยง | โอกาส | ผลกระทบ | exposure |
+|---|---|---|---|---|
+| 1 | รับร่างโค้ด/เทสต์/story จาก AI โดยไม่อ่านและไม่ตรวจสอบ | 50% | 3 | 1.5 |
+| 2 | ทำงานคนละเครื่อง ลืม pull/push หรือชื่อ author/committer ไม่ตรงกติกา | 50% | 2 | 1.0 |
+| 3 | สมาชิกคนใดคนหนึ่งไม่ว่างใกล้วันส่ง (ทีมมี 2 คน) | 30% | 3 | 0.9 |
+| 4 | เปิดเผยการใช้ AI ใน `docs/AI_LOG.md` หรือ commit trailer ไม่ครบ | 30% | 3 | 0.9 |
+| - | **เส้นตัด (cut-off): ด้านล่างยอมรับความเสี่ยงและเฝ้าดู** | | | |
+| 5 | Story ไม่ผ่าน SMART หรือใหญ่เกิน 5 points | 40% | 2 | 0.8 |
+| 6 | ไฟล์ `.feature` ขาด sad path หรือ CI แดงหลังแก้ไข | 30% | 2 | 0.6 |
+| 7 | build พังเพราะ JDK หรือ Maven ไม่ตรงเวอร์ชัน (ต้องใช้ JDK 25) | 20% | 3 | 0.6 |
+| 8 | Checkstyle แจ้งเตือนจำนวนมากจากโค้ดฐาน | 20% | 1 | 0.2 |
+
+### แผน RMMM ของความเสี่ยงเหนือเส้นตัด
+
+| # | Mitigation (ลดโอกาส) | Monitoring (เฝ้าดู) | Management (ถ้าเกิดขึ้น) |
+|---|---|---|---|
+| 1 | เขียนเทสต์จากสัญญาก่อน ตรวจทุกบรรทัด และทดลอง mutant ก่อน merge | ให้สมาชิกอีกคนตรวจ diff ใน Pull Request ก่อน approve | revert commit ที่ไม่ผ่านเกณฑ์ แก้ใหม่เอง และบันทึกใน `docs/AI_LOG.md` |
+| 2 | รัน `git pull` ก่อนเริ่มงาน เช็ก `git config user.name`/`user.email` ให้ตรงบัญชีตัวเอง และ push ทุกครั้งหลังจบงาน | ตรวจประวัติ commit (`git log`) และแท็บ Pull requests ก่อนรวมเข้า `main` | แก้ conflict บน branch ตัวเอง (หลีกเลี่ยง `--force`) และระบุเครดิตผู้ทำงานร่วมให้ชัด |
+| 3 | แบ่งงานชัดเจนบนบอร์ด Jira อัปเดตสถานะตามจริงและไม่ดองงานไว้ใกล้วันส่ง | ตรวจบอร์ดและแท็บ PR ทุกสัปดาห์ก่อนส่งงาน | สมาชิกอีกคนรับงานที่ค้างต่อจากรายการบนบอร์ดและเอกสารใน repo |
+| 4 | บันทึกแถวใหม่ใน `docs/AI_LOG.md` และใส่ trailer `AI-assisted:` ทันทีที่ใช้ AI ช่วยงาน | ตรวจ `docs/AI_LOG.md` เทียบกับ `git log --format="%(trailers)"` ก่อนส่งทุกครั้ง | เพิ่มแถวที่ตกหล่นย้อนหลังพร้อมระบุวันที่และผู้ตรวจสอบตามจริง |
 
 ## วิธี build
 
-How to build. Requires JDK 25 (check with `java -version`).
+ต้องใช้ JDK 25 (ตรวจสอบด้วย `java -version`)
 
 ```bash
 ./mvnw -B verify      # macOS / Linux
 mvnw.cmd -B verify    # Windows
-```
-
-## โครงสร้าง
-
-Project structure.
-
-```
-.devcontainer/devcontainer.json   ตั้งค่า Dev Container / Codespaces (JDK 25)
-.github/workflows/ci.yml          CI: build + test + coverage ทุกครั้งที่ push
-.mvn/wrapper/, mvnw, mvnw.cmd     Maven Wrapper (ไม่ต้องติดตั้ง Maven เอง)
-docs/L1.md                        lab passport ของ L1 ที่ต้องกรอก
-docs/AI_LOG.md                    บันทึกการใช้ AI
-pom.xml                           ไฟล์ build: Java 25, Spring Boot 4.1.2, JaCoCo, Checkstyle
-src/main/java/.../Greeting.java   class ตัวอย่างให้ build เขียวตั้งแต่วันแรก
-src/test/java/.../GreetingTest.java  test ตัวอย่าง (JUnit 6 + AssertJ)
-```
-
-## L1 checklist
-
-Lab L1 checklist.
-
-- [ ] build เขียว: `./mvnw -B verify` ผ่านบนเครื่องของคุณ (build is green)
-- [ ] commit แดง: เพิ่ม `FizzBuzzTest` แล้ว commit ตอนที่ test ยังไม่ผ่าน (red commit)
-- [ ] commit เขียว: เขียน `FizzBuzz` ให้ test ผ่าน แล้ว commit (green commit)
-- [ ] push แล้ว CI เขียวบน GitHub (push and CI is green)
-- [ ] กรอก `docs/L2.md` ครบ (lab passport filled in)
-
-## ที่มาของเครื่องมือ
-
-Where the tools come from. ทุกรายการดาวน์โหลดจากผู้พัฒนาโดยตรงผ่าน HTTPS (checked 6 Nov 2026).
-
-| เครื่องมือ (tool) | ผู้ดูแล (maintainer) | แหล่ง (source) |
-|---|---|---|
-| JDK 25 Eclipse Temurin | Eclipse Adoptium | adoptium.net; Windows `winget install EclipseAdoptium.Temurin.25.JDK`; macOS `brew install --cask temurin@25` |
-| Git | Git project, Git for Windows | git-scm.com (macOS: Xcode Command Line Tools) |
-| IntelliJ IDEA (free, unified since 2025.3) | JetBrains | jetbrains.com/idea |
-| Apache Maven 3.9.11 | Apache Software Foundation | `mvnw` downloads it from repo.maven.apache.org and checks the SHA-256 pinned in `.mvn/wrapper/maven-wrapper.properties` |
-| Spring Boot 4.1.2, JUnit 6.0.3, AssertJ 3.27.7, Mockito 5.23.0, JaCoCo 0.8.14, maven-checkstyle-plugin 3.6.0 | Spring team (Broadcom), JUnit, AssertJ, Mockito, EclEmma, Apache Maven, Checkstyle | Maven Central, versions from the Spring Boot BOM (`./mvnw dependency:tree`) |
-| GitHub Actions `actions/checkout@v7`, `actions/setup-java@v6`, `actions/upload-artifact@v7` | GitHub | github.com/actions |
-| Dev container `mcr.microsoft.com/devcontainers/java:25`; VS Code extensions Extension Pack for Java (Microsoft), Spring Boot Tools (VMware), Cucumber (Cucumber) | Microsoft, VMware, Cucumber | mcr.microsoft.com, marketplace.visualstudio.com |
-
-ถ้าเพิ่ม dependency ใหม่ ให้ตรวจผู้ดูแลและแหล่งแบบเดียวกัน แล้วบันทึกใน `docs/L2.md` (Before adding a dependency, check its maintainer and source the same way and record it.)
-
-## นโยบาย AI ขั้น R0
-
-AI policy, level R0: ถามให้ AI อธิบายได้ แต่ห้ามวางcode หรือ test ที่ AI เขียนให้ และให้เขียนบรรทัด `AI used for: … / none` ใน `docs/L2.md`
-(Ask AI to explain, never paste AI-written code or tests; record it in the `AI used for:` line.)
